@@ -174,6 +174,12 @@
 .before-after-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .before-after-card span{position:absolute;left:14px;top:14px;padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(12,10,17,.72);backdrop-filter:blur(10px);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:620px){.before-after-grid{grid-template-columns:1fr}}
+
+/* Make the Before / After showcase always visible and easy to find */
+#before-after{display:block!important;visibility:visible!important;opacity:1!important;}
+#before-after .before-after-card{min-width:0;}
+#before-after .before-after-card img{width:100%;height:auto;min-height:220px;object-fit:cover;}
+.thumb-grid .work-visual span{display:none!important;}
 </style>
 </head>
 <body>
@@ -186,7 +192,7 @@
     <a class="brand" href="#home">PALWINDER<span>.</span></a>
     <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="navlinks" id="navlinks">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#toolkit">Tools</a><a href="#work">Work</a><a href="#ai-work">AI Work</a><a href="#ebp">EBP</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#toolkit">Tools</a><a href="#work">Work</a><a href="#before-after">Before/After</a><a href="#ai-work">AI Work</a><a href="#ebp">EBP</a><a href="#contact">Contact</a>
       <a class="nav-cta" href="#contact">Let's talk ↗</a>
     </nav>
   </div>
@@ -263,10 +269,10 @@
     <div class="section-head reveal"><div><div class="eyebrow">Selected creative work</div><h2>THUMBNAILS & VIDEO.</h2></div><p class="section-intro">A showcase of thumbnail design, short-form editing and motion graphics.</p></div>
     <div class="gallery-heading reveal"><div><span class="eyebrow">01 / Thumbnail design</span><h3>DESIGNED TO GET NOTICED.</h3></div><p>A selection of thumbnail designs created for digital content.</p></div>
     <div class="thumb-grid">
-      <article class="work-tile reveal"><div class="work-visual thumb-visual t1"><img src="assets/thumbnail-01.jpg.jpg" alt="YouTube thumbnail design 1" onerror="this.style.display='none'"><span>THUMBNAIL 01</span></div><div class="tile-meta"><strong>Thumbnail Showcase 01</strong><span>YouTube · Design</span></div></article>
-      <article class="work-tile reveal"><div class="work-visual thumb-visual t2"><img src="assets/thumbnail-02.jpg" alt="YouTube thumbnail design 2" onerror="this.style.display='none'"><span>THUMBNAIL 02</span></div><div class="tile-meta"><strong>Thumbnail Showcase 02</strong><span>YouTube · Design</span></div></article>
-      <article class="work-tile reveal"><div class="work-visual thumb-visual t3"><img src="assets/thumbnail-03.jpg" alt="YouTube thumbnail design 3" onerror="this.style.display='none'"><span>THUMBNAIL 03</span></div><div class="tile-meta"><strong>Thumbnail Showcase 03</strong><span>YouTube · Design</span></div></article>
-      <article class="work-tile reveal"><div class="work-visual thumb-visual t4"><img src="assets/thumbnail-04.jpg" alt="YouTube thumbnail design 4" onerror="this.style.display='none'"><span>THUMBNAIL 04</span></div><div class="tile-meta"><strong>Thumbnail Showcase 04</strong><span>YouTube · Design</span></div></article>
+      <article class="work-tile reveal"><div class="work-visual thumb-visual t1"><img src="assets/thumbnail-01.jpg.jpg" alt="YouTube thumbnail design 1" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 01</strong><span>YouTube · Design</span></div></article>
+      <article class="work-tile reveal"><div class="work-visual thumb-visual t2"><img src="assets/thumbnail-02.jpg" alt="YouTube thumbnail design 2" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 02</strong><span>YouTube · Design</span></div></article>
+      <article class="work-tile reveal"><div class="work-visual thumb-visual t3"><img src="assets/thumbnail-03.jpg" alt="YouTube thumbnail design 3" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 03</strong><span>YouTube · Design</span></div></article>
+      <article class="work-tile reveal"><div class="work-visual thumb-visual t4"><img src="assets/thumbnail-04.jpg" alt="YouTube thumbnail design 4" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 04</strong><span>YouTube · Design</span></div></article>
     </div>
     <div class="gallery-heading reveal"><div><span class="eyebrow">02 / Short-form video editing</span><h3>REELS & SHORTS.</h3></div><p>Four vertical edits across different content styles and industries.</p></div>
     <div class="video-grid reels-grid">
@@ -295,12 +301,12 @@
 
 <section class="section" id="before-after">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div><div class="eyebrow">04 / Editing process</div><h2>BEFORE <span style="color:var(--purple2)">&</span> AFTER.</h2></div>
       <p class="section-intro">A quick look at the transformation behind the final visual.</p>
     </div>
     <div class="before-after-grid">
-      <article class="before-after-card reveal"><img src="assets/thumbnail-01.jpg.jpg" alt="Before editing" loading="lazy"><span>Before</span></article>
+      <article class="before-after-card"><img src="assets/thumbnail-01.jpg.jpg" alt="Before editing" loading="lazy"><span>Before</span></article>
       <article class="before-after-card reveal"><img src="assets/thumbnail-after.jpg.jpg" alt="After editing" loading="lazy"><span>After</span></article>
     </div>
   </div>
