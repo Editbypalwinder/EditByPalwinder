@@ -189,6 +189,19 @@
 #before-after .before-after-card img{display:block!important;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;}
 @media(max-width:620px){#before-after .before-after-grid{grid-template-columns:1fr;}}
 .thumb-grid .work-visual > span{display:none!important;}
+
+/* Interactive before / after slider positioned between expertise and thumbnails */
+.before-after-section{padding-top:65px;padding-bottom:65px}
+.ba-slider{--ba-position:50%;position:relative;width:100%;max-width:1000px;aspect-ratio:16/9;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#17151d;isolation:isolate}
+.ba-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-after-layer{position:absolute;inset:0 auto 0 0;width:var(--ba-position);height:100%;overflow:hidden;border-right:2px solid #fff;z-index:2}
+.ba-after{width:1000px;max-width:none;right:auto}
+.ba-label{position:absolute;top:16px;z-index:4;padding:7px 12px;border-radius:30px;background:rgba(12,10,17,.72);border:1px solid rgba(255,255,255,.25);font-size:.7rem;letter-spacing:.13em;font-weight:700;color:#fff;pointer-events:none}
+.ba-label-before{left:16px}.ba-label-after{right:16px}
+.ba-divider{position:absolute;z-index:5;left:var(--ba-position);top:0;bottom:0;transform:translateX(-50%);display:flex;align-items:center;pointer-events:none}
+.ba-divider span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#17151d;font-size:1.35rem;box-shadow:0 2px 18px #0008}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:8}
+@media(max-width:620px){.before-after-section{padding-top:50px;padding-bottom:50px}.ba-slider{aspect-ratio:4/3;border-radius:13px}.ba-after{width:100vw}.ba-label{top:10px;padding:5px 9px;font-size:.62rem}}
 </style>
 </head>
 <body>
@@ -273,9 +286,30 @@
   </div>
 </section>
 
+<section class="section before-after-section" id="before-after">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">04 / Editing process</div><h2>BEFORE <span style="color:var(--purple2)">&</span> AFTER.</h2></div>
+      <p class="section-intro">Drag the slider to see the transformation.</p>
+    </div>
+    <div class="ba-slider reveal" id="baSlider">
+      <img class="ba-image ba-before" src="assets/thumbnail-01.jpg.jpg" alt="Before editing">
+      <div class="ba-after-layer" id="baAfterLayer">
+        <img class="ba-image ba-after" src="assets/thumbnail-after.jpg.jpg" alt="After editing">
+      </div>
+      <span class="ba-label ba-label-before">BEFORE</span>
+      <span class="ba-label ba-label-after">AFTER</span>
+      <div class="ba-divider" id="baDivider"><span>↔</span></div>
+      <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Compare before and after images">
+    </div>
+  </div>
+</section>
+
+
+
 <section class="section" id="work">
   <div class="wrap">
-    <div class="section-head reveal"><div><div class="eyebrow">Selected creative work</div><h2>THUMBNAILS & VIDEO.</h2></div><p class="section-intro">A showcase of thumbnail design, short-form editing and motion graphics.</p></div>
+    <div class="section-head reveal"><div><div class="eyebrow">Selected creative work</div><h2>THUMBNAILS.</h2></div><p class="section-intro">A showcase of thumbnail designs created for digital content.</p></div>
     <div class="gallery-heading reveal"><div><span class="eyebrow">01 / Thumbnail design</span><h3>DESIGNED TO GET NOTICED.</h3></div><p>A selection of thumbnail designs created for digital content.</p></div>
     <div class="thumb-grid">
       <article class="work-tile reveal"><div class="work-visual thumb-visual t1"><img src="assets/thumbnail-01.jpg.jpg" alt="YouTube thumbnail design 1" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 01</strong><span>YouTube · Design</span></div></article>
@@ -305,19 +339,6 @@
       <article class="work-tile reveal"><div class="video-visual vertical m6"><span class="play-mark">▶</span><small>MOTION REEL 04</small><strong>IDEAS<br>IN<br>FLUX.</strong><em>VERTICAL · 9:16</em></div><div class="tile-meta"><strong>Motion Reel 04</strong><span>Vertical · 9:16</span></div></article>
     </div>
     <p class="note">Gallery tiles are placeholders. Replace them with your actual thumbnail images and video poster frames before publishing.</p>
-  </div>
-</section>
-
-<section class="section" id="before-after">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">04 / Editing process</div><h2>BEFORE <span style="color:var(--purple2)">&</span> AFTER.</h2></div>
-      <p class="section-intro">A quick look at the transformation behind the final visual.</p>
-    </div>
-    <div class="before-after-grid">
-      <article class="before-after-card"><img src="assets/thumbnail-01.jpg.jpg" alt="Before editing" loading="lazy"><span>Before</span></article>
-      <article class="before-after-card"><img src="assets/thumbnail-after.jpg.jpg" alt="After editing" loading="lazy"><span>After</span></article>
-    </div>
   </div>
 </section>
 
@@ -390,6 +411,21 @@
   menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Interactive before / after comparison slider
+  const baRange=document.getElementById('baRange');
+  const baSlider=document.getElementById('baSlider');
+  if(baRange&&baSlider){
+    const updateBeforeAfter=()=>baSlider.style.setProperty('--ba-position',baRange.value+'%');
+    baRange.addEventListener('input',updateBeforeAfter);
+    updateBeforeAfter();
+    const afterImage=baSlider.querySelector('.ba-after');
+    const beforeImage=baSlider.querySelector('.ba-before');
+    const syncAfterWidth=()=>{afterImage.style.width=baSlider.clientWidth+'px'};
+    syncAfterWidth();
+    window.addEventListener('resize',syncAfterWidth);
+  }
+
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(p=>p.classList.toggle('hidden',f!=='all'&&p.dataset.category!==f))}));
