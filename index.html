@@ -167,6 +167,13 @@
 @media(max-width:850px){
   .portrait{min-height:350px;}
 }
+
+/* Single before / after comparison section */
+.before-after-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.before-after-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#17151d}
+.before-after-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.before-after-card span{position:absolute;left:14px;top:14px;padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(12,10,17,.72);backdrop-filter:blur(10px);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:620px){.before-after-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -283,6 +290,19 @@
       <article class="work-tile reveal"><div class="video-visual vertical m6"><span class="play-mark">▶</span><small>MOTION REEL 04</small><strong>IDEAS<br>IN<br>FLUX.</strong><em>VERTICAL · 9:16</em></div><div class="tile-meta"><strong>Motion Reel 04</strong><span>Vertical · 9:16</span></div></article>
     </div>
     <p class="note">Gallery tiles are placeholders. Replace them with your actual thumbnail images and video poster frames before publishing.</p>
+  </div>
+</section>
+
+<section class="section" id="before-after">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">04 / Editing process</div><h2>BEFORE <span style="color:var(--purple2)">&</span> AFTER.</h2></div>
+      <p class="section-intro">A quick look at the transformation behind the final visual.</p>
+    </div>
+    <div class="before-after-grid">
+      <article class="before-after-card reveal"><img src="assets/thumbnail-01.jpg.jpg" alt="Before editing" loading="lazy"><span>Before</span></article>
+      <article class="before-after-card reveal"><img src="assets/thumbnail-after.jpg.jpg" alt="After editing" loading="lazy"><span>After</span></article>
+    </div>
   </div>
 </section>
 
