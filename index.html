@@ -142,6 +142,7 @@
 
 /* Premium AI showcase */
 .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.ai-vertical-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .ai-card{min-width:0}
 .ai-frame{position:relative;overflow:hidden;isolation:isolate;clip-path:inset(0 round 18px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#302244,#111116);box-shadow:none}
 .ai-frame.vertical{aspect-ratio:9/16;max-width:340px;margin:auto}
@@ -152,7 +153,7 @@
 .ai-placeholder strong{font:700 clamp(1.3rem,3vw,2.5rem)/.95 'Space Grotesk';letter-spacing:-.055em}
 .ai-placeholder em{font-style:normal;color:#c9bddb;font-size:.65rem;letter-spacing:.12em}
 .ai-card .tile-meta{padding:13px 2px}
-@media(max-width:700px){.ai-grid{gap:16px}.ai-placeholder{padding:12px}.ai-placeholder strong{font-size:clamp(1rem,5vw,1.7rem)}}
+@media(max-width:700px){.ai-grid{gap:16px}.ai-vertical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-placeholder{padding:12px}.ai-placeholder strong{font-size:clamp(1rem,5vw,1.7rem)}}
 
 
 /* Restore original V9.2 portrait card proportions */
@@ -312,15 +313,15 @@
 
 <section class="section" id="work">
   <div class="wrap">
-    <div class="section-head reveal"><div><div class="eyebrow">Selected creative work</div><h2>THUMBNAILS.</h2></div><p class="section-intro">A showcase of thumbnail designs created for digital content.</p></div>
-    <div class="gallery-heading reveal"><div><span class="eyebrow">01 / Thumbnail design</span><h3>DESIGNED TO GET NOTICED.</h3></div><p>A selection of thumbnail designs created for digital content.</p></div>
+    <div class="section-head reveal"><div><div class="eyebrow">Selected creative work</div><h2>THUMBNAILS.</h2></div></div>
+    <div class="gallery-heading reveal"><div><span class="eyebrow">01 / Thumbnail design</span><h3>DESIGNED TO GET NOTICED.</h3></div></div>
     <div class="thumb-grid">
       <article class="work-tile reveal"><div class="work-visual thumb-visual t1"><img src="assets/thumbnail-01.jpg.jpg" alt="YouTube thumbnail design 1" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 01</strong><span>YouTube · Design</span></div></article>
       <article class="work-tile reveal"><div class="work-visual thumb-visual t2"><img src="assets/thumbnail-02.jpg.jpg" alt="YouTube thumbnail design 2" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 02</strong><span>YouTube · Design</span></div></article>
       <article class="work-tile reveal"><div class="work-visual thumb-visual t3"><img src="assets/thumbnail-03.jpg.jpg.png" alt="YouTube thumbnail design 3" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 03</strong><span>YouTube · Design</span></div></article>
       <article class="work-tile reveal"><div class="work-visual thumb-visual t4"><img src="assets/thumbnail-04.jpg.jpg" alt="YouTube thumbnail design 4" onerror="this.style.display='none'"></div><div class="tile-meta"><strong>Thumbnail Showcase 04</strong><span>YouTube · Design</span></div></article>
     </div>
-    <div class="gallery-heading reveal"><div><span class="eyebrow">02 / Short-form video editing</span><h3>REELS & SHORTS.</h3></div><p>Four vertical edits across different content styles and industries.</p></div>
+    <div class="gallery-heading reveal"><div><span class="eyebrow">02 / Short-form video editing</span><h3>REELS & SHORTS.</h3></div></div>
     <div class="video-grid reels-grid">
       <article class="work-tile reveal"><div class="video-visual vertical v1"><span class="play-mark">▶</span><small>REEL 01</small><strong>REAL<br>ESTATE</strong><em>PROPERTY REEL · 9:16</em></div><div class="tile-meta"><strong>Real Estate Reel</strong><span>Vertical · 9:16</span></div></article>
       <article class="work-tile reveal"><div class="video-visual vertical v2"><video controls playsinline preload="metadata"><source src="assets/reel-02.mp4.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>Café / Food Reel</strong><span>Vertical · 9:16</span></div></article>
@@ -328,7 +329,7 @@
       <article class="work-tile reveal"><div class="video-visual vertical v4"><video controls playsinline preload="metadata"><source src="assets/reel-04.mp4.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>Social Media Reel</strong><span>Vertical · 9:16</span></div></article>
     </div>
 
-    <div class="gallery-heading reveal"><div><span class="eyebrow">03 / Motion graphics</span><h3>MOTION IN TWO FORMATS.</h3></div><p>Two landscape motion videos and four vertical motion reels.</p></div>
+    <div class="gallery-heading reveal"><div><span class="eyebrow">03 / Motion graphics</span><h3>MOTION IN TWO FORMATS.</h3></div></div>
     <h4 class="format-label reveal">LANDSCAPE MOTION VIDEOS <span>16:9</span></h4>
     <div class="video-grid motion-landscape">
       <article class="work-tile reveal"><div class="video-visual landscape m1"><span class="play-mark">▶</span><small>MOTION 01</small><strong>DESIGN<br>IN MOTION.</strong><em>LANDSCAPE · 16:9</em></div><div class="tile-meta"><strong>Motion Graphics Video 01</strong><span>Landscape · 16:9</span></div></article>
@@ -351,23 +352,12 @@
       <div><div class="eyebrow">05 / AI-powered creativity</div><h2>IMAGINATION<br>MEETS AI.</h2></div>
       <p class="section-intro">Exploring the possibilities of AI through cinematic visuals, creative storytelling and next-generation video production.</p>
     </div>
-    <div class="ai-grid">
-      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>01 / AI REEL · 9:16</small><strong>IMAGINE.<br>CREATE.<br>INSPIRE.</strong><em>AI VIDEO EXPERIMENT</em></div><video controls playsinline preload="none" poster="assets/ai-reel-01.jpg"><source src="assets/ai-reel-01.mp4.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>AI Reel 01</strong><span>Vertical · 9:16</span></div></article>
-      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>02 / AI REEL · 9:16</small><strong>BEYOND<br>REALITY.</strong><em>AI VISUAL STORY</em></div><video controls playsinline preload="none" poster="assets/ai-reel-02.jpg"><source src="assets/ai-reel-02.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>AI Reel 02</strong><span>Vertical · 9:16</span></div></article>
-      <article class="ai-card reveal"><div class="ai-frame landscape"><div class="ai-placeholder"><small>03 / AI FILM · 16:9</small><strong>THE FUTURE<br>IS VISUAL.</strong><em>CINEMATIC AI PRODUCTION</em></div><video controls playsinline preload="none" poster="assets/ai-landscape-01.jpg"><source src="ai-landscape-01.mp4.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>AI Cinematic Film 01</strong><span>Landscape · 16:9</span></div></article>
-      <article class="ai-card reveal"><div class="ai-frame landscape"><div class="ai-placeholder"><small>04 / AI FILM · 16:9</small><strong>IMAGINATION<br>WITHOUT LIMITS.</strong><em>CREATIVE AI EXPERIMENT</em></div><video controls playsinline preload="none" poster="assets/ai-landscape-02.jpg"><source src="assets/ai-landscape-02.mp4" type="video/mp4"></video></div><div class="tile-meta"><strong>AI Cinematic Film 02</strong><span>Landscape · 16:9</span></div></article>
-    </div>
-    <p class="note">Four selected AI creations — two vertical reels and two cinematic landscape films.</p>
-  </div>
-</section>
-<section class="section services">
-  <div class="wrap">
-    <div class="section-head reveal"><div><div class="eyebrow">How I work</div><h2>GOOD WORK.<br>GOOD PROCESS.</h2></div><p class="section-intro">Clear communication and thoughtful execution from the first idea to the final export.</p></div>
-    <div class="process-grid">
-      <div class="process reveal"><b>01</b><h3>Understand</h3><p>We align on the goal, audience, references and deliverables.</p></div>
-      <div class="process reveal"><b>02</b><h3>Create</h3><p>I shape the footage, refine the story and bring the visual direction to life.</p></div>
-      <div class="process reveal"><b>03</b><h3>Deliver</h3><p>We review the work, polish the details and prepare the final assets.</p></div>
-    </div>
+    <div class="ai-grid ai-vertical-grid">
+      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 01</small><strong>IMAGINE.<br>CREATE.<br>INSPIRE.</strong><em>AI VIDEO</em></div><video controls playsinline preload="none"><source src="ai-reel-01.mp4.mp4" type="video/mp4"></video></div></article>
+      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 02</small><strong>BEYOND<br>REALITY.</strong><em>AI VISUAL STORY</em></div></div></article>
+      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 03</small><strong>NEW<br>DIMENSIONS.</strong><em>AI VIDEO</em></div></div></article>
+      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 04</small><strong>CREATE<br>WITHOUT<br>LIMITS.</strong><em>AI VIDEO</em></div></div></article>
+    </div>>
   </div>
 </section>
 
