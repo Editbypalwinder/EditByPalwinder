@@ -17,7 +17,11 @@
     .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
     .tool{display:flex;align-items:center;gap:15px;padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);transition:.25s}
     .tool:hover{border-color:rgba(177,138,255,.5);transform:translateY(-3px)}
-    .tool img{width:42px;height:42px;object-fit:contain;flex:none}
+    .tool-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:10px;background:#171722;border:1px solid rgba(255,255,255,.18);font:700 17px "Space Grotesk";letter-spacing:-.06em;box-shadow:inset 0 0 14px rgba(255,255,255,.035)}
+    .tool-icon.pr{color:#9999ff;border-color:rgba(153,153,255,.55)}
+    .tool-icon.ae{color:#b49aff;border-color:rgba(180,154,255,.55)}
+    .tool-icon.ps{color:#31a8ff;border-color:rgba(49,168,255,.55)}
+    .tool-icon.ai{color:#ff9a00;border-color:rgba(255,154,0,.55)}
     .tool strong{display:block;font:600 .96rem "Space Grotesk"}
     .tool small{color:var(--muted);font-size:.76rem}
     .gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:54px 0 22px}
@@ -284,10 +288,10 @@
   <div class="wrap">
     <div class="section-head reveal"><div><div class="eyebrow">The tools behind the work</div><h2>MY CREATIVE TOOLKIT.</h2></div><p class="section-intro">A practical toolkit for editing, designing thumbnails, building motion and finishing visuals.</p></div>
     <div class="tool-grid">
-      <div class="tool reveal"><img src="https://cdn.simpleicons.org/adobepremierepro/9999FF" alt="Adobe Premiere Pro logo"><div><strong>Premiere Pro</strong><small>Video editing</small></div></div>
-      <div class="tool reveal"><img src="https://cdn.simpleicons.org/adobeaftereffects/9999FF" alt="Adobe After Effects logo"><div><strong>After Effects</strong><small>Motion graphics</small></div></div>
-      <div class="tool reveal"><img src="https://cdn.simpleicons.org/adobephotoshop/31A8FF" alt="Adobe Photoshop logo"><div><strong>Photoshop</strong><small>Thumbnail design</small></div></div>
-      <div class="tool reveal"><img src="https://cdn.simpleicons.org/adobeillustrator/FF9A00" alt="Adobe Illustrator logo"><div><strong>Illustrator</strong><small>Graphic design</small></div></div>
+      <div class="tool reveal"><span class="tool-icon pr" aria-label="Premiere Pro icon">Pr</span><div><strong>Premiere Pro</strong><small>Video editing</small></div></div>
+      <div class="tool reveal"><span class="tool-icon ae" aria-label="After Effects icon">Ae</span><div><strong>After Effects</strong><small>Motion graphics</small></div></div>
+      <div class="tool reveal"><span class="tool-icon ps" aria-label="Photoshop icon">Ps</span><div><strong>Photoshop</strong><small>Thumbnail design</small></div></div>
+      <div class="tool reveal"><span class="tool-icon ai" aria-label="Illustrator icon">Ai</span><div><strong>Illustrator</strong><small>Graphic design</small></div></div>
     </div>
   </div>
 </section>
