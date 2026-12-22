@@ -365,13 +365,13 @@
       <p class="section-intro">Exploring the possibilities of AI through cinematic visuals, creative storytelling and next-generation video production.</p>
     </div>
     <div class="ai-grid ai-vertical-grid">
-      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 01</small><strong>IMAGINE.<br>CREATE.<br>INSPIRE.</strong><em>AI VIDEO</em></div><video controls playsinline preload="none"><source src="assets/ai-reel-01.mp4.mp4" type="video/mp4"></video></div></article>
+      <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 01</small><strong>IMAGINE.<br>CREATE.<br>INSPIRE.</strong><em>AI VIDEO</em></div><video class="ai-first-frame" controls playsinline preload="auto" muted><source src="assets/ai-reel-01.mp4.mp4" type="video/mp4"></video></div></article>
       <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 02</small><strong>BEYOND<br>REALITY.</strong><em>AI VISUAL STORY</em></div></div></article>
       <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 03</small><strong>NEW<br>DIMENSIONS.</strong><em>AI VIDEO</em></div></div></article>
       <article class="ai-card reveal"><div class="ai-frame vertical"><div class="ai-placeholder"><small>AI REEL 04</small><strong>CREATE<br>WITHOUT<br>LIMITS.</strong><em>AI VIDEO</em></div></div></article>
     </div>
     <div class="ai-grid ai-landscape-grid">
-      <article class="ai-card reveal"><div class="ai-frame landscape"><div class="ai-placeholder"><small>AI FILM 01 · 16:9</small><strong>THE FUTURE<br>IS VISUAL.</strong><em>CINEMATIC AI PRODUCTION</em></div><video controls playsinline preload="none"><source src="ai-landscape-01.mp4.mp4" type="video/mp4"></video></div></article>
+      <article class="ai-card reveal"><div class="ai-frame landscape"><div class="ai-placeholder"><small>AI FILM 01 · 16:9</small><strong>THE FUTURE<br>IS VISUAL.</strong><em>CINEMATIC AI PRODUCTION</em></div><video class="ai-first-frame" controls playsinline preload="auto" muted><source src="ai-landscape-01.mp4.mp4" type="video/mp4"></video></div></article>
       <article class="ai-card reveal"><div class="ai-frame landscape"><div class="ai-placeholder"><small>AI FILM 02 · 16:9</small><strong>IMAGINATION<br>WITHOUT LIMITS.</strong><em>CREATIVE AI EXPERIMENT</em></div></div></article>
     </div>
   </div>
@@ -496,5 +496,26 @@
 })();
 </script>
 
+
+<script>
+(() => {
+  document.querySelectorAll('.ai-first-frame').forEach((video) => {
+    const makePoster = () => {
+      if (video.dataset.posterReady || !video.videoWidth || !video.videoHeight) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        video.poster = canvas.toDataURL('image/jpeg', 0.88);
+        video.dataset.posterReady = '1';
+      } catch (e) {}
+    };
+    video.addEventListener('loadeddata', makePoster, {once:true});
+    video.addEventListener('error', () => { video.style.display = 'none'; });
+    if (video.readyState >= 2) makePoster();
+  });
+})();
+</script>
 </body>
 </html>
