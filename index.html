@@ -524,5 +524,42 @@
 
 
 
+<script>
+(() => {
+  const videos = document.querySelectorAll('#work .video-visual video, #ai-work .ai-frame video');
+  videos.forEach((video) => {
+    video.setAttribute('preload', 'none');
+    const capture = () => {
+      if (video.dataset.posterReady || !video.videoWidth || !video.videoHeight) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        video.setAttribute('poster', canvas.toDataURL('image/jpeg', 0.86));
+        video.dataset.posterReady = '1';
+      } catch (error) {}
+    };
+    video.addEventListener('loadeddata', capture, { once: true });
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        video.setAttribute('preload', 'auto');
+        video.load();
+        observer.unobserve(video);
+      });
+    }, { rootMargin: '500px 0px' });
+    videos.forEach((video) => observer.observe(video));
+  } else {
+    videos.forEach((video) => {
+      video.setAttribute('preload', 'auto');
+      video.load();
+    });
+  }
+})();
+</script>
 </body>
 </html>
